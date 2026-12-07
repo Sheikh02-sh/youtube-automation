@@ -1,0 +1,5 @@
+1) setup.bat par double-click karein (Pixabay key paste karni hai).
+   Agar kehta hai "close and run again" to window band karke dobara setup.bat chalayen.
+2) run.bat par double-click karein - browser khud khulega (http://localhost:5000).
+3) Topic likhein -> Generate Short.
+4) YouTube: README.md ka section 4 dekhein (client_secret.json chahiye).

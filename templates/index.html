@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shorts Forge - AI YouTube Shorts Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body data-state="idle">
+<header class="top">
+  <div class="brand">
+    <div class="hud" id="hud" aria-hidden="true"><span class="ring"></span><span class="core"></span></div>
+    <div>
+      <h1>Shorts Forge</h1>
+      <p id="hudLabel">Idle - enter a topic to begin</p>
+    </div>
+  </div>
+  <div class="pills" id="pills"></div>
+</header>
+
+<main class="grid">
+  <section class="col">
+    <div class="panel">
+      <label for="topic" class="big">What is the Short about?</label>
+      <div class="row">
+        <input id="topic" type="text" maxlength="200" placeholder="How to earn money online" autocomplete="off">
+        <button id="genBtn" class="primary">Generate Short</button>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+
+    <div class="panel">
+      <div class="head"><h2>Pipeline log</h2><button class="ghost sm" id="clearLog">Clear log</button></div>
+      <pre id="term" class="term" aria-live="polite"><span class="dim">Waiting for a job...</span></pre>
+    </div>
+
+    <div class="panel" id="resultPanel" hidden>
+      <h2>Finished Short</h2>
+      <div class="result">
+        <video id="resVideo" controls playsinline></video>
+        <div class="meta">
+          <h3 id="resTitle"></h3>
+          <p id="resDesc" class="dim"></p>
+          <p id="resTags" class="tags"></p>
+          <div class="row wrap">
+            <a id="resDownload" class="btn" download>Download MP4</a>
+            <a id="resYt" class="btn ghost" target="_blank" hidden>Open on YouTube</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="col">
+    <div class="panel">
+      <h2>Settings</h2>
+      <fieldset><legend>Ollama</legend>
+        <label>Base URL<input id="ollama_url" type="text"></label>
+        <label>Model<input id="ollama_model" list="modelList" type="text"><datalist id="modelList"></datalist></label>
+      </fieldset>
+      <fieldset><legend>Voice</legend>
+        <label>Language<select id="language"><option value="en">English</option><option value="ur">اردو (Urdu)</option><option value="hi">हिन्दी (Hindi)</option></select></label>
+        <label>Engine<select id="tts_engine"><option value="piper">Piper (local, English)</option><option value="edge">Edge TTS (free, online - Urdu/Hindi)</option><option value="elevenlabs">ElevenLabs</option></select></label>
+        <label>Voice<select id="voice"></select></label>
+      </fieldset>
+      <fieldset><legend>Captions</legend>
+        <label>Theme<select id="caption_theme"></select></label>
+        <div class="two">
+          <label>Font family<input id="font_family" type="text" list="fontList"><datalist id="fontList"><option>Arial</option><option>Impact</option><option>Verdana</option><option>Tahoma</option><option>Georgia</option><option>Comic Sans MS</option><option>Segoe UI</option></datalist></label>
+          <label>Font size<input id="font_size" type="number" min="24" max="140"></label>
+        </div>
+        <div class="two">
+          <label>Text color<input id="text_color" type="color"></label>
+          <label>Box color<input id="box_color" type="color"></label>
+        </div>
+        <div class="two">
+          <label>Border color<input id="border_color" type="color"></label>
+          <label>Border width<input id="border_width" type="number" min="0" max="12" step="1"></label>
+        </div>
+        <div class="two">
+          <label>Corner radius<input id="corner_radius" type="range" min="0" max="80"></label>
+          <label>Box opacity<input id="box_opacity" type="range" min="0" max="1" step="0.05"></label>
+        </div>
+        <label>Animation<select id="animation"></select></label>
+        <div class="preview"><span id="capPreview">Live caption preview</span></div>
+      </fieldset>
+      <fieldset><legend>Transitions</legend>
+        <div class="two">
+          <label>Style<select id="transition"></select></label>
+          <label>Duration (s)<input id="transition_duration" type="number" min="0.2" max="1.5" step="0.1"></label>
+        </div>
+      </fieldset>
+      <fieldset><legend>YouTube upload</legend>
+        <label class="chk"><input id="upload_youtube" type="checkbox"> Upload automatically after generating</label>
+        <div class="two">
+          <label>Privacy<select id="yt_privacy"><option value="private">Private</option><option value="public">Public</option></select></label>
+          <label>Schedule (optional)<input id="yt_schedule" type="datetime-local"></label>
+        </div>
+        <p class="hint">Scheduled videos are uploaded as private and go public at that time.</p>
+        <div class="row wrap">
+          <span id="ytStatus" class="dim">Checking...</span>
+          <button id="ytConnect" class="ghost sm">Connect YouTube</button>
+          <button id="ytLogout" class="ghost sm" hidden>Disconnect</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="panel">
+      <h2>Storage</h2>
+      <p class="dim">Cache (temp, clips, audio): <b id="uCache">-</b><br>Finished Shorts: <b id="uShorts">-</b></p>
+      <div class="row wrap">
+        <button class="ghost" id="clearCache">Clear Cache</button>
+        <button class="ghost danger" id="clearShorts">Clear Shorts</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2>Your Shorts</h2>
+      <div id="shorts" class="shorts"><p class="dim">Nothing yet.</p></div>
+    </div>
+  </aside>
+</main>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
